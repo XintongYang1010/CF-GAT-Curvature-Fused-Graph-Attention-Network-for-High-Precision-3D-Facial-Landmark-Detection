@@ -1,0 +1,57 @@
+GENERAL:
+  pro_name: face_pose  # face_pose,landmark
+  need_cal_centroid: True   # if need calculate the point cloud centriod
+  need_normalize: True  # Whether the point cloud needs to be normalized
+  need_augment: False # data enhancement
+  need_heatmap: False # calculate 3D heatmap
+  need_normal_vector: False
+  need_curvature: False
+
+  use_normal: False  # normal vector
+  use_curvature: False
+  use_augment: False
+  use_heatmap: False
+  decimal: '.3f'  # Number of decimal places to be retained
+  seed: 10
+
+DATA:
+
+  natural_face_path: '/home/yxt/Program/3D_face/pose/dataset/mutil_expression/test_data/procession_Data/after_fps/'
+  rotat_face_path: '/home/yxt/Program/3D_face/pose/dataset/mutil_expression/test_data/procession_Data/after_fps/'
+
+  # test data
+  dataset_name: 'mutil_expression/test_data'
+
+  root: '/home/yxt/Program/3D_face/pose'
+
+  sample_way : FPS   # choices=['FPS', 'Random', 'CAGQ', 'Geometric']
+  num_points : 3000
+
+  other_info: ' '  # additional information of log
+
+MODEL:
+  k: 20  # Number of K-NN nearest points
+  model_name: 'pointNet'
+  out_channel: 3
+
+  is_landmark: False
+  gps_points:
+  add_label : "_test_other"   # Additional documentation information
+
+
+TRAIN:
+  batch_size: 200
+  dropout: 0.5
+  epoch: 300
+  Lamda: 0.01
+
+  optim: 'adamw'
+  lr: 0.01
+  decay_rate: 1e-4
+  loss: 'adaptive_wing'  # 'mse', 'adaptive_wing'
+  scheduler: 'step'  # 'cos', 'step'
+
+TEST:
+  test_batch_size: 16
+  log_name: ''
+  test_file: ''
