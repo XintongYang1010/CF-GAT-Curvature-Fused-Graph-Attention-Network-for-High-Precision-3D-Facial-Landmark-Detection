@@ -1,0 +1,2 @@
+# CF-GAT-Curvature-Fused-Graph-Attention-Network-for-High-Precision-3D-Facial-Landmark-Detection
+We build a large-scale, high-precision 3D face dataset via structured light with repeated landmark labeling. We propose GPS sampling to extract curvature-aware points and CF-GAT to predict 3D landmarks directly from point clouds using curvature-encoded attention. Tests on BU-3DFE and our CIE-H3DF show improved accuracy; data is released on GitHub.
